@@ -383,6 +383,7 @@ VALUES
 	WHERE category= 'Electronics';
 
 -- Q48: Find the average age of all customers.
+   SELECT AVG(
 
 -- Q49: Find the average rating of products, ignoring NULL ratings.
 
