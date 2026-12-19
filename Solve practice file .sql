@@ -106,7 +106,7 @@ VALUES
  'Guwahati', 'Assam', 27, 4, FALSE, 'KitchenPlus');
 
 
- --Basic SQL Queries (Q1–Q20)........................(23/10/2026 )
+ --Basic SQL Queries (Q1–Q20)........................
 
  -- Q1: Retrieve all records from the online_store table.
 
@@ -185,40 +185,40 @@ VALUES
       SELECT * FROM online_store
 	  WHERE is_returned = 'true';
 
--- Q15: Display all orders where delivery_date IS NULL.    (^_^)
+-- Q15: Display all orders where delivery_date IS NULL.   
 
     SELECT * FROM online_store
 	WHERE delivery_date IS NULL;
 
--- Q16: Retrieve all orders where customer_email IS NOT NULL. (^_^) (27/OCTOBER 2026)
+-- Q16: Retrieve all orders where customer_email IS NOT NULL.
 
     SELECT * FROM online_store
 	WHERE customer_email IS NOT NULL;
 
--- Q17: Display all orders whose category is either 'Furniture' or 'Fashion'(^_^) (28/OCTOBER 2026)
+-- Q17: Display all orders whose category is either 'Furniture' or 'Fashion'
 
    SELECT * FROM online_store
    WHERE category = 'Fueniture'
    OR category = 'Fashion';
 
--- Q18: Retrieve orders where unit_price is between 2000 and 10000. (^_^)
+-- Q18: Retrieve orders where unit_price is between 2000 and 10000.
 
    SELECT * FROM online_store
    WHERE unit_price BETWEEN 2000 AND 10000;
    
--- Q19: Display all customers whose age is between 25 and 35.(02/11/2026)
+-- Q19: Display all customers whose age is between 25 and 35.
 
 	SELECT customer_name, customer_age FROM online_store
 	WHERE customer_age BETWEEN 25 AND 35;
 
--- Q20: Retrieve all orders where order_status is not 'Delivered'. (^_^)
+-- Q20: Retrieve all orders where order_status is not 'Delivered'.
 
        SELECT * FROM online_store
 	   WHERE  order_status <> 'Delivered';
 
 --  Filtering and Sorting (Q21–Q40).....................................................
 
--- Q21: Display all orders in ascending order of unit_price.(^_^)
+-- Q21: Display all orders in ascending order of unit_price.
 
 	SELECT * FROM online_store
 	ORDER BY unit_price ASC;
@@ -250,7 +250,7 @@ VALUES
    SELECT * FROM online_store
    ORDER BY customer_name ASC;
 
--- Q27: Retrieve orders where unit_price is greater than 3000 (4/11/2026)
+-- Q27: Retrieve orders where unit_price is greater than 3000
 -- and quantity is greater than 1.
 
     SELECT * FROM online_store
@@ -275,7 +275,7 @@ VALUES
    SELECT * FROM online_store
    WHERE customer_age>25 AND rating>=4;
    
--- Q31: Retrieve orders where product_name starts with the letter 'S'.(05/11/26)
+-- Q31: Retrieve orders where product_name starts with the letter 'S'.
 
 	SELECT * FROM online_store
 	WHERE product_name LIKE 'S%';
@@ -295,7 +295,7 @@ VALUES
 	 SELECT * FROM online_store 
 	 WHERE customer_name LIKE '%a';
 
--- Q35: Retrieve orders where category is not 'Electronics'. (^_^)
+-- Q35: Retrieve orders where category is not 'Electronics'.
 
 	   SELECT *FROM online_store
        WHERE category <> 'Electronics';
@@ -326,7 +326,7 @@ VALUES
 	  WHERE  delivery_date IS NOT NULL
 	  AND order_status ='Delivered';
 
--- Q40: Display orders where unit_price is greater than 10000 (^_^)
+-- Q40: Display orders where unit_price is greater than 10000
 -- but discount_percent is less than 10. 
 
     SELECT * FROM online_store
@@ -335,12 +335,12 @@ VALUES
 	
 --  Aggregate Functions (Q41–Q55)..............................................................
 
--- Q41: Count the total number of orders.  (^_^)
+-- Q41: Count the total number of orders.
 
     SELECT COUNT(*) AS total_orders
     FROM online_store;
 	
-	--SELECT customer_name, product_name, unit_price    (06/11/2026)
+	--SELECT customer_name, product_name, unit_price    
 	--FROM online_store
 	--COUNT product_name AS Total_order;  
 
@@ -350,7 +350,7 @@ VALUES
     GROUP BY customer_name, product_name, unit_price;
 	
 
--- Q42: Find the average unit_price of all products. (09/11/2026) (^_^)
+-- Q42: Find the average unit_price of all products. 
 
 	 SELECT AVG(unit_price) AS average_price
      FROM online_store;
@@ -365,7 +365,7 @@ VALUES
 	SELECT MIN(unit_price) AS minimum_unit_price
 	FROM online_store;
 
--- Q45: Calculate the total quantity of products ordered. (^_^)
+-- Q45: Calculate the total quantity of products ordered.
 
     SELECT SUM(quantity) AS total_quantity
     FROM online_store;
@@ -376,14 +376,14 @@ VALUES
     SELECT SUM(quantity*unit_price) AS total_revenue
     FROM online_store;
 
--- Q47: Count the number of orders in the 'Electronics' category.(07\12\2026) 
+-- Q47: Count the number of orders in the 'Electronics' category.
 
 	SELECT COUNT(category) AS Electronics_category
 	FROM online_store
 	WHERE category= 'Electronics';
 
 -- Q48: Find the average age of all customers.
-   SELECT AVG(
+
 
 -- Q49: Find the average rating of products, ignoring NULL ratings.
 
