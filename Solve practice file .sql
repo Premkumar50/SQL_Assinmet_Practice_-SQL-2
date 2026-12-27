@@ -396,16 +396,42 @@ VALUES
 -- Q50: Calculate the total discount percentage values
 -- using SUM(discount_percent).
 
+    SELECT SUM(discount_percent) AS total_discount_percent
+    FROM online_store;
+
 -- Q51: Count how many orders have been returned.
+
+	SELECT COUNT(order_status) AS returned_order
+	FROM online_store
+	WHERE order_status = 'Returned';
 
 -- Q52: Count the number of orders for each category.
 
+    SELECT COUNT(*) FILTER (WHERE category = 'Electronics') AS electronics,
+    COUNT(*) FILTER (WHERE category = 'Furniture') AS furniture,
+    COUNT(*) FILTER (WHERE category = 'Fashion') AS fashion,
+    COUNT(*) FILTER (WHERE category = 'Accessories') AS accessories,
+    COUNT(*) FILTER (WHERE category = 'Appliances') AS appliances,
+    COUNT(*) FILTER (WHERE category = 'Fitness') AS fitness
+    FROM online_store;
+
 -- Q53: Calculate the average unit_price for each category.
+
+   SELECT category, AVG(unit_price) AS average_price
+   FROM online_store
+   GROUP BY category;
 
 -- Q54: Find the total quantity sold for each product category.
 
+     SELECT category, SUM(quantity) AS total_quantity
+     FROM online_store
+     GROUP BY category;
+
 -- Q55: Find the maximum unit_price in each category.
 
+   SELECT category, MAX(unit_price) AS maximum_price
+   FROM online_store
+   GROUP BY category;
 
 -- GROUP BY and HAVING (Q56–Q65)................................................
 
