@@ -384,8 +384,14 @@ VALUES
 
 -- Q48: Find the average age of all customers.
 
+   SELECT AVG(customer_age) AS average_age
+   FROM online_store;
+
 
 -- Q49: Find the average rating of products, ignoring NULL ratings.
+
+     SELECT AVG(rating) AS average_rating
+     FROM online_store;
 
 -- Q50: Calculate the total discount percentage values
 -- using SUM(discount_percent).
