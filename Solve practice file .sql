@@ -437,13 +437,35 @@ VALUES
 
 -- Q56: Display the number of orders for each order_status.
 
+    SELECT order_status, COUNT(*) AS total_orders
+    FROM online_store
+    GROUP BY order_status;
+
 -- Q57: Find the total number of orders for each payment_method.
+
+    SELECT payment_method, COUNT(*) AS total_orders
+    FROM online_store
+    GROUP BY payment_method;
 
 -- Q58: Display the average customer age for each state.
 
+     SELECT state, AVG(customer_age) AS avg_age
+	 FROM online_store
+	 GROUP BY state;
+
 -- Q59: Find states having more than one order.
 
+SELECT state, COUNT(*) AS total_orders
+FROM online_store
+GROUP BY state
+HAVING COUNT(*) > 1;
+
 -- Q60: Display categories having an average unit_price greater than 5000.
+   
+     SELECT category, AVG(unit_price) AS average_price
+     FROM online_store
+     GROUP BY category
+     HAVING AVG(unit_price) > 5000;
 
 -- Q61: Find payment methods used in at least three orders.
 
